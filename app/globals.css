@@ -13,6 +13,8 @@ body {
   --color-muted: #5d6b62;
   --color-accent: #c4541c;
   --color-accent-soft: #e8945f;
+  --color-sun: #ffe3b3;   /* bright hero panel */
+  --color-sun-deep: #ffd08a;
   /* Older class names used across pages, mapped onto the new palette */
   --color-brand-50: #eef1ec;
   --color-brand-100: #e3e8e1;

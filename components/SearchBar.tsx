@@ -34,7 +34,7 @@ export function SearchBar({
     return (
       <form action="/search" className="w-full max-w-[40rem]">
         {hiddenInputs}
-        <div className="flex items-center rounded-full bg-white p-1.5 pl-5 shadow-[0_12px_30px_rgba(0,0,0,0.18)]">
+        <div className="flex items-center rounded-full bg-white p-1.5 pl-5 shadow-[0_12px_30px_rgba(120,60,10,0.14)]">
           <input
             name="q"
             defaultValue={q}
@@ -52,7 +52,7 @@ export function SearchBar({
             <ArrowRight className="h-5 w-5" />
           </button>
         </div>
-        {wardSelect("field mt-2 rounded-full border-transparent sm:hidden")}
+        {wardSelect("field mt-2 rounded-full border-transparent shadow-[0_8px_20px_rgba(120,60,10,0.10)] sm:hidden")}
       </form>
     );
   }

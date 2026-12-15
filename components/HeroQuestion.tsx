@@ -57,7 +57,7 @@ export function HeroQuestion() {
   return (
     <h1
       aria-label="Need a fundi in Matungulu?"
-      className="text-[clamp(34px,8.4vw,112px)] leading-[1] font-medium tracking-[-0.045em] text-paper"
+      className="text-[clamp(34px,8.4vw,112px)] leading-[1] font-medium tracking-[-0.045em] text-ink"
     >
       <span className="block overflow-hidden pb-[0.06em]">
         <span className="enter-line block" style={{ animationDelay: "0.12s" }} aria-hidden>
@@ -66,13 +66,13 @@ export function HeroQuestion() {
       </span>
       <span className="block overflow-hidden">
         <span className="enter-line block" style={{ animationDelay: "0.22s" }}>
-          <Rot words={skills} index={i} className="serif text-accent-soft" />
+          <Rot words={skills} index={i} className="serif text-accent" />
         </span>
       </span>
       <span className="block overflow-hidden">
         <span className="enter-line flex gap-[0.25em]" style={{ animationDelay: "0.32s" }}>
           <span aria-hidden className="pt-[0.02em]">in</span>
-          <Rot words={wards} index={i} className="serif text-accent-soft" style={{ flex: 1, minWidth: 0 }} />
+          <Rot words={wards} index={i} className="serif text-accent" style={{ flex: 1, minWidth: 0 }} />
         </span>
       </span>
     </h1>

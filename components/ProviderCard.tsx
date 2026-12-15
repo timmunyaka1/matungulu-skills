@@ -19,7 +19,7 @@ export function ProviderCard({ p }: { p: Card }) {
         // eslint-disable-next-line @next/next/no-img-element
         <img src={p.cover_url} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
       ) : (
-        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-ink text-2xl tracking-tight text-paper">
+        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-sun text-2xl tracking-tight text-accent">
           <span className="serif">{initials(p.name)}</span>
         </div>
       )}

@@ -17,19 +17,19 @@ export function HeroWards({ wards }: { wards: Ward[] }) {
 
   return (
     <nav aria-label="Browse by ward" className="w-60">
-      <p className="eyebrow mb-4 text-paper/45">Wards</p>
-      <ol className="border-t border-paper/10">
+      <p className="eyebrow mb-4 text-ink/50">Wards</p>
+      <ol className="border-t border-ink/15">
         {wards.map((w, i) => {
           const on = w.name === active;
           return (
-            <li key={w.id} className="border-b border-paper/10">
+            <li key={w.id} className="border-b border-ink/15">
               <Link
                 href={`/search?ward=${w.slug}`}
-                className={`flex items-center gap-3 py-2.5 text-[15px] transition-colors duration-300 hover:text-paper ${on ? "text-paper" : "text-paper/45"}`}
+                className={`flex items-center gap-3 py-2.5 text-[15px] transition-colors duration-300 hover:text-ink ${on ? "text-ink" : "text-ink/50"}`}
               >
-                <span className="w-5 text-[12px] text-paper/35 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
+                <span className="w-5 text-[12px] text-ink/40 tabular-nums">{String(i + 1).padStart(2, "0")}</span>
                 <span className="flex-1">{w.name}</span>
-                <span className={`h-1.5 w-1.5 rounded-full bg-accent-soft transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`} />
+                <span className={`h-1.5 w-1.5 rounded-full bg-accent transition-opacity duration-300 ${on ? "opacity-100" : "opacity-0"}`} />
               </Link>
             </li>
           );

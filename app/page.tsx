@@ -27,16 +27,16 @@ export default async function Home() {
   return (
     <>
       {/* ---------- Hero: inset dark panel ---------- */}
-      <section className="relative mx-3 overflow-hidden rounded-[20px] bg-ink sm:mx-4 sm:rounded-[32px]">
+      <section className="relative mx-3 overflow-hidden rounded-[20px] bg-sun sm:mx-4 sm:rounded-[32px]">
         <div className="relative z-10 mx-auto flex min-h-[min(86vh,760px)] max-w-6xl flex-col justify-end px-6 pt-16 pb-10 sm:px-10 sm:pb-14 lg:px-14">
-          <p className="enter eyebrow mb-6 flex items-center gap-2.5 text-paper/55" style={{ animationDelay: "0.05s" }}>
-            <span className="h-1.5 w-1.5 rounded-full bg-accent-soft" />
+          <p className="enter eyebrow mb-6 flex items-center gap-2.5 text-ink/60" style={{ animationDelay: "0.05s" }}>
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
             Matungulu Sub-County · Machakos
           </p>
 
           <HeroQuestion />
 
-          <p className="enter mt-6 max-w-[34rem] text-[17px] leading-[1.55] text-paper/75" style={{ animationDelay: "0.45s" }}>
+          <p className="enter mt-6 max-w-[34rem] text-[17px] leading-[1.55] text-ink/75" style={{ animationDelay: "0.45s" }}>
             Welders, tailors, Wi-Fi installers, mechanics: find skilled people near you and call or WhatsApp them directly. No fees,
             no middlemen.
           </p>
@@ -47,19 +47,19 @@ export default async function Home() {
 
           <Link
             href="/list"
-            className="enter link-grow mt-5 inline-flex w-fit items-center gap-1.5 text-[15px] text-paper/80 hover:text-paper"
+            className="enter link-grow mt-5 inline-flex w-fit items-center gap-1.5 text-[15px] font-medium text-ink/80 hover:text-ink"
             style={{ animationDelay: "0.62s" }}
           >
             Have a skill? List it free <ArrowRight className="h-4 w-4" />
           </Link>
 
           <ul
-            className="enter mt-12 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-paper/55 tabular-nums sm:mt-16"
+            className="enter mt-12 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink/60 tabular-nums sm:mt-16"
             style={{ animationDelay: "0.7s" }}
           >
             {[`${lk.categories.length} skills`, `${lk.domains.length} kinds of work`, `${lk.wards.length} wards`, "KSh 0 to use"].map((s, i) => (
               <li key={s} className="flex items-center gap-4">
-                {i > 0 && <span className="hidden text-paper/25 sm:inline">|</span>}
+                {i > 0 && <span className="hidden text-ink/25 sm:inline">|</span>}
                 {s}
               </li>
             ))}
@@ -73,7 +73,7 @@ export default async function Home() {
         {/* Ghost word for depth */}
         <span
           aria-hidden
-          className="pointer-events-none absolute bottom-[-0.26em] left-[-0.04em] text-[19vw] leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-paper/[0.03] select-none"
+          className="pointer-events-none absolute bottom-[-0.26em] left-[-0.04em] text-[19vw] leading-none font-semibold tracking-[-0.06em] whitespace-nowrap text-white/30 select-none"
         >
           MATUNGULU
         </span>
@@ -138,14 +138,14 @@ export default async function Home() {
         )}
 
         {/* ---------- CTA band ---------- */}
-        <section className="relative mt-24 overflow-hidden rounded-[20px] bg-ink px-6 py-14 sm:mt-32 sm:rounded-[32px] sm:px-14 sm:py-20">
+        <section className="relative mt-24 overflow-hidden rounded-[20px] bg-accent px-6 py-14 sm:mt-32 sm:rounded-[32px] sm:px-14 sm:py-20">
           <h2 className="text-[clamp(34px,5.6vw,72px)] leading-[1] font-medium tracking-[-0.04em] text-paper">
-            Got a skill? <span className="serif text-accent-soft">List it free.</span>
+            Got a skill? <span className="serif text-sun">List it free.</span>
           </h2>
-          <p className="mt-4 max-w-md text-[17px] leading-[1.55] text-paper/70">
+          <p className="mt-4 max-w-md text-[17px] leading-[1.55] text-paper/85">
             It takes five minutes. Photos of your work and certificates are optional, but they help people choose you.
           </p>
-          <Link href="/list" className="btn-primary mt-8 px-6">
+          <Link href="/list" className="btn mt-8 bg-paper px-6 text-ink hover:bg-white">
             List my skill <ArrowRight />
           </Link>
         </section>
