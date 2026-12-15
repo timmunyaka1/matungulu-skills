@@ -1,0 +1,55 @@
+export type Ward = { id: number; slug: string; name: string };
+export type Domain = { id: number; slug: string; name: string; name_sw: string | null; icon: string | null };
+export type Category = {
+  id: number;
+  domain_id: number;
+  slug: string;
+  name: string;
+  name_sw: string | null;
+  keywords: string;
+};
+
+export type Lookups = { wards: Ward[]; domains: Domain[]; categories: Category[] };
+
+/** What a search result card needs. */
+export type ProviderCard = {
+  id: string;
+  name: string;
+  business_name: string | null;
+  ward_id: number;
+  ward_name: string;
+  area: string | null;
+  bio: string | null;
+  years_experience: number | null;
+  available: boolean;
+  verified: boolean;
+  certified: boolean;
+  category_ids: number[];
+  category_names: string[];
+  cover_url: string | null;
+};
+
+export type PortfolioPhoto = { url: string; caption: string | null };
+export type Certification = {
+  name: string;
+  issuer: string | null;
+  year: number | null;
+  photo_url: string | null;
+  admin_checked: boolean;
+};
+
+/** Full profile. Optional parts are null / empty when the fundi left them blank. */
+export type ProviderDetail = ProviderCard & {
+  phone: string;
+  whatsapp: string | null;
+  experience_text: string | null;
+  photos: PortfolioPhoto[];
+  certifications: Certification[];
+};
+
+export type SearchFilters = {
+  q?: string;
+  domain?: string; // slug
+  category?: string; // slug
+  ward?: string; // slug
+};

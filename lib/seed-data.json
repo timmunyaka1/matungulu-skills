@@ -1,0 +1,66 @@
+{
+  "wards": [
+    { "id": 1, "slug": "tala", "name": "Tala" },
+    { "id": 2, "slug": "matungulu-north", "name": "Matungulu North" },
+    { "id": 3, "slug": "matungulu-east", "name": "Matungulu East" },
+    { "id": 4, "slug": "matungulu-west", "name": "Matungulu West" },
+    { "id": 5, "slug": "kyeleni", "name": "Kyeleni" }
+  ],
+  "domains": [
+    { "id": 1, "slug": "handwork", "name": "Handwork", "name_sw": "Kazi za mikono", "icon": "🔨" },
+    { "id": 2, "slug": "digital", "name": "Digital & Tech", "name_sw": "Teknolojia", "icon": "💻" },
+    { "id": 3, "slug": "mechanical", "name": "Mechanical & Transport", "name_sw": "Magari na usafiri", "icon": "🔧" },
+    { "id": 4, "slug": "agriculture", "name": "Agriculture", "name_sw": "Kilimo na mifugo", "icon": "🌱" },
+    { "id": 5, "slug": "home-personal", "name": "Home & Personal", "name_sw": "Nyumbani na urembo", "icon": "🏠" },
+    { "id": 6, "slug": "education", "name": "Education & Training", "name_sw": "Elimu na mafunzo", "icon": "📚" }
+  ],
+  "categories": [
+    { "domain": "handwork", "slug": "welding", "name": "Welding", "name_sw": "Uchomeleaji", "keywords": "welder fundi wa chuma gates grills metal" },
+    { "domain": "handwork", "slug": "carpentry", "name": "Carpentry", "name_sw": "Useremala", "keywords": "carpenter fundi wa mbao furniture doors roofing timber" },
+    { "domain": "handwork", "slug": "masonry", "name": "Masonry & Building", "name_sw": "Uashi", "keywords": "mason fundi wa mawe construction builder plaster" },
+    { "domain": "handwork", "slug": "plumbing", "name": "Plumbing", "name_sw": "Ufundi bomba", "keywords": "plumber water pipes tanks" },
+    { "domain": "handwork", "slug": "electrical", "name": "Electrical Wiring", "name_sw": "Umeme", "keywords": "electrician wiring power kplc" },
+    { "domain": "handwork", "slug": "solar", "name": "Solar Installation", "name_sw": "Sola", "keywords": "solar panels batteries inverter" },
+    { "domain": "handwork", "slug": "painting", "name": "Painting", "name_sw": "Upakaji rangi", "keywords": "painter rangi decor" },
+    { "domain": "handwork", "slug": "tiling", "name": "Tiling & Flooring", "name_sw": "Uwekaji vigae", "keywords": "tiles floor terrazzo" },
+    { "domain": "handwork", "slug": "roofing", "name": "Roofing", "name_sw": "Uezekaji", "keywords": "roof mabati gutters" },
+    { "domain": "handwork", "slug": "tailoring", "name": "Tailoring", "name_sw": "Ushonaji", "keywords": "tailor fundi nguo dressmaker uniforms" },
+    { "domain": "handwork", "slug": "shoe-repair", "name": "Shoe Repair", "name_sw": "Fundi viatu", "keywords": "cobbler shoes" },
+
+    { "domain": "digital", "slug": "wifi-networking", "name": "Wi-Fi & Networking", "name_sw": "Wi-Fi na mtandao", "keywords": "wifi internet router installation network" },
+    { "domain": "digital", "slug": "cctv", "name": "CCTV & Security Systems", "name_sw": "CCTV", "keywords": "cameras alarm security" },
+    { "domain": "digital", "slug": "tv-satellite", "name": "TV & Satellite Installation", "name_sw": "Ufungaji TV na dish", "keywords": "dstv gotv startimes dish antenna decoder" },
+    { "domain": "digital", "slug": "phone-repair", "name": "Phone Repair", "name_sw": "Ukarabati wa simu", "keywords": "phone screen battery smartphone" },
+    { "domain": "digital", "slug": "computer-repair", "name": "Computer Repair", "name_sw": "Ukarabati wa kompyuta", "keywords": "laptop computer software windows" },
+    { "domain": "digital", "slug": "graphic-design", "name": "Graphic Design", "name_sw": "Ubunifu wa michoro", "keywords": "logo poster flyer branding" },
+    { "domain": "digital", "slug": "video-editing", "name": "Video Editing", "name_sw": "Uhariri wa video", "keywords": "video editor youtube tiktok" },
+    { "domain": "digital", "slug": "photography", "name": "Photography & Videography", "name_sw": "Upigaji picha", "keywords": "photographer wedding events camera" },
+    { "domain": "digital", "slug": "web-design", "name": "Websites & Social Media", "name_sw": "Tovuti", "keywords": "website social media marketing" },
+    { "domain": "digital", "slug": "cyber-services", "name": "Cyber Services", "name_sw": "Huduma za cyber", "keywords": "kra ecitizen helb printing typing online applications" },
+
+    { "domain": "mechanical", "slug": "car-mechanic", "name": "Car Mechanic", "name_sw": "Fundi wa magari", "keywords": "mechanic garage engine car" },
+    { "domain": "mechanical", "slug": "motorbike-repair", "name": "Motorbike Repair", "name_sw": "Fundi wa pikipiki", "keywords": "boda motorbike piki" },
+    { "domain": "mechanical", "slug": "panel-beating", "name": "Panel Beating & Spray", "name_sw": "Panel beating", "keywords": "body spray paint" },
+    { "domain": "mechanical", "slug": "tyres", "name": "Tyres & Puncture Repair", "name_sw": "Matairi", "keywords": "puncture tyre vulcanizer" },
+    { "domain": "mechanical", "slug": "movers", "name": "Movers & Lorry Hire", "name_sw": "Kuhamisha mizigo", "keywords": "lorry pickup transport moving" },
+
+    { "domain": "agriculture", "slug": "vet", "name": "Vet & Animal Health", "name_sw": "Daktari wa mifugo", "keywords": "veterinary cows goats chicken ai insemination" },
+    { "domain": "agriculture", "slug": "spraying", "name": "Spraying", "name_sw": "Kunyunyizia dawa", "keywords": "pesticide spray crops" },
+    { "domain": "agriculture", "slug": "irrigation", "name": "Irrigation & Greenhouse", "name_sw": "Unyunyiziaji maji", "keywords": "drip greenhouse water tank" },
+    { "domain": "agriculture", "slug": "borehole", "name": "Borehole & Well Drilling", "name_sw": "Kuchimba kisima", "keywords": "borehole well water" },
+    { "domain": "agriculture", "slug": "farm-labour", "name": "Farm Labour", "name_sw": "Vibarua wa shamba", "keywords": "farm worker ploughing harvesting" },
+
+    { "domain": "home-personal", "slug": "salon", "name": "Salon & Braiding", "name_sw": "Saluni", "keywords": "hair braids nails beauty" },
+    { "domain": "home-personal", "slug": "barber", "name": "Barber", "name_sw": "Kinyozi", "keywords": "haircut shave" },
+    { "domain": "home-personal", "slug": "cleaning", "name": "Cleaning & Laundry", "name_sw": "Usafi na kufua", "keywords": "cleaner laundry house mama fua" },
+    { "domain": "home-personal", "slug": "catering", "name": "Catering & Cooking", "name_sw": "Upishi", "keywords": "cook chef food events cakes" },
+    { "domain": "home-personal", "slug": "events", "name": "Tents, Chairs & Events", "name_sw": "Mahema na sherehe", "keywords": "tents chairs decor wedding" },
+    { "domain": "home-personal", "slug": "dj-sound", "name": "DJ & Sound", "name_sw": "DJ na mziki", "keywords": "dj music sound system mc" },
+    { "domain": "home-personal", "slug": "fumigation", "name": "Fumigation & Pest Control", "name_sw": "Kuua wadudu", "keywords": "pests bedbugs termites" },
+
+    { "domain": "education", "slug": "tuition", "name": "Tuition", "name_sw": "Masomo ya ziada", "keywords": "tutor teacher maths english cbc" },
+    { "domain": "education", "slug": "driving", "name": "Driving Lessons", "name_sw": "Mafunzo ya udereva", "keywords": "driving school licence" },
+    { "domain": "education", "slug": "computer-classes", "name": "Computer Classes", "name_sw": "Mafunzo ya kompyuta", "keywords": "computer packages typing" },
+    { "domain": "education", "slug": "music-lessons", "name": "Music Lessons", "name_sw": "Mafunzo ya muziki", "keywords": "piano guitar keyboard choir" }
+  ]
+}

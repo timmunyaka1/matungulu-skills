@@ -1,0 +1,154 @@
+// All reads go through here. With Supabase keys set it reads the live database;
+// without them it serves the sample data from demo.ts and seed-data.json.
+import "server-only";
+import seed from "./seed-data.json";
+import { demoProviders } from "./demo";
+import { isDemo, photoUrl, supabase } from "./supabase";
+import type { Category, Lookups, ProviderCard, ProviderDetail, SearchFilters } from "./types";
+
+const demoLookups: Lookups = {
+  wards: seed.wards,
+  domains: seed.domains,
+  categories: seed.categories.map((c, i) => ({
+    id: i + 1,
+    domain_id: seed.domains.find((d) => d.slug === c.domain)!.id,
+    slug: c.slug,
+    name: c.name,
+    name_sw: c.name_sw,
+    keywords: c.keywords,
+  })),
+};
+
+export async function getLookups(): Promise<Lookups> {
+  if (isDemo) return demoLookups;
+  const db = supabase();
+  const [wards, domains, categories] = await Promise.all([
+    db.from("wards").select("id, slug, name").order("id"),
+    db.from("domains").select("id, slug, name, name_sw, icon").order("sort"),
+    db.from("categories").select("id, domain_id, slug, name, name_sw, keywords").order("sort"),
+  ]);
+  const err = wards.error ?? domains.error ?? categories.error;
+  if (err) throw new Error(err.message);
+  return { wards: wards.data!, domains: domains.data!, categories: categories.data! };
+}
+
+function demoDetail(p: (typeof demoProviders)[number], lk: Lookups): ProviderDetail {
+  const cats = p.category_slugs.map((s) => lk.categories.find((c) => c.slug === s)!);
+  const { category_slugs: _omit, ...rest } = p;
+  return {
+    ...rest,
+    ward_name: lk.wards.find((w) => w.id === p.ward_id)!.name,
+    category_ids: cats.map((c) => c.id),
+    category_names: cats.map((c) => c.name),
+    cover_url: p.photos[0]?.url ?? null,
+    certified: p.certifications.some((c) => c.admin_checked),
+  };
+}
+
+function demoSearchText(p: ProviderDetail, cats: Category[]) {
+  return [p.name, p.business_name, p.area, p.bio, p.ward_name, ...cats.map((c) => `${c.name} ${c.name_sw} ${c.keywords}`)]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+/** Escape characters that have meaning in a PostgREST ilike filter. */
+function likeSafe(s: string) {
+  return s.replace(/[%_,()\\]/g, " ").trim();
+}
+
+export async function searchProviders(f: SearchFilters, limit = 60): Promise<ProviderCard[]> {
+  const lk = await getLookups();
+  const domain = f.domain ? lk.domains.find((d) => d.slug === f.domain) : undefined;
+  const category = f.category ? lk.categories.find((c) => c.slug === f.category) : undefined;
+  const ward = f.ward ? lk.wards.find((w) => w.slug === f.ward) : undefined;
+  const words = (f.q ?? "").toLowerCase().split(/\s+/).map(likeSafe).filter(Boolean).slice(0, 5);
+
+  if (isDemo) {
+    return demoProviders
+      .map((p) => demoDetail(p, lk))
+      .filter((p) => {
+        const cats = lk.categories.filter((c) => p.category_ids.includes(c.id));
+        const text = demoSearchText(p, cats);
+        return (
+          (!domain || cats.some((c) => c.domain_id === domain.id)) &&
+          (!category || p.category_ids.includes(category.id)) &&
+          (!ward || p.ward_id === ward.id) &&
+          words.every((w) => text.includes(w))
+        );
+      })
+      .sort(rank)
+      .slice(0, limit);
+  }
+
+  let query = supabase()
+    .from("provider_cards")
+    .select(
+      "id, name, business_name, ward_id, ward_name, area, bio, years_experience, available, verified, certified, category_ids, category_names, cover_path, created_at",
+    )
+    .limit(limit);
+  if (domain) query = query.contains("domain_ids", [domain.id]);
+  if (category) query = query.contains("category_ids", [category.id]);
+  if (ward) query = query.eq("ward_id", ward.id);
+  for (const w of words) query = query.ilike("search_text", `%${w}%`);
+
+  const { data, error } = await query.order("created_at", { ascending: false });
+  if (error) throw new Error(error.message);
+  return data.map(({ cover_path, created_at: _c, ...r }) => ({ ...r, cover_url: photoUrl(cover_path) })).sort(rank);
+}
+
+/** Available first, then verified, then certified. */
+function rank(a: ProviderCard, b: ProviderCard) {
+  const score = (p: ProviderCard) => (p.available ? 4 : 0) + (p.verified ? 2 : 0) + (p.certified ? 1 : 0);
+  return score(b) - score(a);
+}
+
+export async function getProvider(id: string): Promise<ProviderDetail | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  const lk = await getLookups();
+
+  if (isDemo) {
+    const p = demoProviders.find((x) => x.id === id);
+    return p ? demoDetail(p, lk) : null;
+  }
+
+  const db = supabase();
+  const [card, contact, photos, certs] = await Promise.all([
+    db.from("provider_cards").select("*").eq("id", id).maybeSingle(),
+    db.from("providers").select("phone, whatsapp, experience_text").eq("id", id).maybeSingle(),
+    db.from("portfolio_photos").select("path, caption").eq("provider_id", id).order("sort"),
+    db.from("certifications").select("name, issuer, year, photo_path, admin_checked").eq("provider_id", id),
+  ]);
+  const err = card.error ?? contact.error ?? photos.error ?? certs.error;
+  if (err) throw new Error(err.message);
+  if (!card.data || !contact.data) return null;
+
+  const c = card.data;
+  return {
+    id: c.id,
+    name: c.name,
+    business_name: c.business_name,
+    ward_id: c.ward_id,
+    ward_name: c.ward_name,
+    area: c.area,
+    bio: c.bio,
+    years_experience: c.years_experience,
+    available: c.available,
+    verified: c.verified,
+    certified: c.certified,
+    category_ids: c.category_ids,
+    category_names: c.category_names,
+    cover_url: photoUrl(c.cover_path),
+    phone: contact.data.phone,
+    whatsapp: contact.data.whatsapp,
+    experience_text: contact.data.experience_text,
+    photos: photos.data!.map((p) => ({ url: photoUrl(p.path)!, caption: p.caption })),
+    certifications: certs.data!.map((x) => ({
+      name: x.name,
+      issuer: x.issuer,
+      year: x.year,
+      photo_url: photoUrl(x.photo_path),
+      admin_checked: x.admin_checked,
+    })),
+  };
+}
