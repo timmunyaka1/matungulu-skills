@@ -26,7 +26,7 @@ export function ReportButton({ providerId }: { providerId: string }) {
     setState(error ? "error" : "done");
   }
 
-  if (state === "done") return <p className="text-brand-700">Thank you. An admin will look into it.</p>;
+  if (state === "done") return <p className="text-ink">Thank you. An admin will look into it.</p>;
   if (!open)
     return (
       <button onClick={() => setOpen(true)} className="underline hover:text-red-700">
@@ -35,7 +35,7 @@ export function ReportButton({ providerId }: { providerId: string }) {
     );
 
   return (
-    <form onSubmit={submit} className="card w-full space-y-2 p-4 text-stone-800">
+    <form onSubmit={submit} className="card w-full space-y-2 p-4 text-ink">
       <p className="font-semibold">What is wrong with this listing?</p>
       <select name="reason" required className="field" defaultValue="">
         <option value="" disabled>

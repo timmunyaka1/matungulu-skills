@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Camera, Check, Close, FileIcon } from "./Icons";
 import { compressImage } from "@/lib/image";
 import { normalizeKePhone } from "@/lib/phone";
 import { isDemo, PHOTO_BUCKET, supabase } from "@/lib/supabase";
@@ -116,9 +117,9 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
   if (status.kind === "done") {
     return (
       <div className="card mt-6 p-6 text-center">
-        <p className="text-4xl">🎉</p>
-        <h2 className="mt-2 text-xl font-bold">Asante! Your listing has been sent.</h2>
-        <p className="mt-1 text-stone-600">
+        <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-brand-100 text-ink"><Check className="h-7 w-7" /></span>
+        <h2 className="mt-4 text-2xl font-medium tracking-[-0.03em]">Asante! Your listing has been sent.</h2>
+        <p className="mt-1 text-muted">
           An admin will check it and it will appear on the site soon.
           {isDemo && " (Demo mode: nothing was actually saved.)"}
         </p>
@@ -136,8 +137,8 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
       {status.kind === "error" && <p className="rounded-lg bg-red-50 p-3 font-semibold text-red-800">{status.msg}</p>}
 
       {/* ---------- About you ---------- */}
-      <fieldset className="card space-y-4 p-5">
-        <legend className="px-1 text-lg font-bold">About you</legend>
+      <fieldset className="card space-y-4 p-6">
+        <legend className="float-left mb-3 w-full text-[19px] font-medium tracking-[-0.02em]">About you</legend>
         <div>
           <label className="label" htmlFor="name">
             Your name <span className="text-red-700">*</span>
@@ -194,18 +195,18 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
       </fieldset>
 
       {/* ---------- Skills ---------- */}
-      <fieldset className="card p-5">
-        <legend className="px-1 text-lg font-bold">
+      <fieldset className="card p-6">
+        <legend className="float-left mb-3 w-full text-[19px] font-medium tracking-[-0.02em]">
           Your skills <span className="text-red-700">*</span>
         </legend>
-        <p className="mb-3 text-sm text-stone-600">
+        <p className="mb-3 text-sm text-muted">
           Choose up to {MAX_SKILLS}. Selected: {skills.length}/{MAX_SKILLS}
         </p>
         <div className="space-y-4">
           {domains.map((d) => (
             <div key={d.id}>
-              <p className="mb-1.5 text-sm font-semibold text-stone-700">
-                {d.icon} {d.name}
+              <p className="mb-1.5 text-sm font-semibold text-ink/80">
+                {d.name}
               </p>
               <div className="flex flex-wrap gap-1.5">
                 {categories
@@ -220,10 +221,10 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
                         aria-pressed={on}
                         disabled={!on && skills.length >= MAX_SKILLS}
                         className={`rounded-full border px-3 py-1.5 text-sm transition-colors disabled:opacity-40 ${
-                          on ? "border-brand-700 bg-brand-700 text-white" : "border-stone-300 bg-white hover:bg-brand-50"
+                          on ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white hover:border-ink/45"
                         }`}
                       >
-                        {on && "✓ "}
+                        {on && <Check className="mr-1 inline h-3.5 w-3.5" />}
                         {c.name}
                       </button>
                     );
@@ -241,9 +242,9 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
       </fieldset>
 
       {/* ---------- Experience (optional) ---------- */}
-      <fieldset className="card space-y-4 p-5">
-        <legend className="px-1 text-lg font-bold">
-          Experience <span className="text-sm font-normal text-stone-500">(optional)</span>
+      <fieldset className="card space-y-4 p-6">
+        <legend className="float-left mb-3 w-full text-[19px] font-medium tracking-[-0.02em]">
+          Experience <span className="text-sm font-normal text-muted">(optional)</span>
         </legend>
         <div className="sm:w-48">
           <label className="label" htmlFor="years_experience">
@@ -267,11 +268,11 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
       </fieldset>
 
       {/* ---------- Work photos (optional) ---------- */}
-      <fieldset className="card p-5">
-        <legend className="px-1 text-lg font-bold">
-          Photos of your work <span className="text-sm font-normal text-stone-500">(optional, up to {MAX_PHOTOS})</span>
+      <fieldset className="card p-6">
+        <legend className="float-left mb-3 w-full text-[19px] font-medium tracking-[-0.02em]">
+          Photos of your work <span className="text-sm font-normal text-muted">(optional, up to {MAX_PHOTOS})</span>
         </legend>
-        <p className="mb-3 text-sm text-stone-600">Photos help people trust you. They are made smaller automatically to save data.</p>
+        <p className="clear-both mb-3 text-sm text-muted">Photos help people trust you. They are made smaller automatically to save data.</p>
         {photos.length > 0 && (
           <div className="mb-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {photos.map((p) => (
@@ -282,10 +283,10 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
                   <button
                     type="button"
                     onClick={() => (URL.revokeObjectURL(p.preview), setPhotos((all) => all.filter((x) => x.key !== p.key)))}
-                    className="absolute top-1 right-1 rounded-full bg-black/70 px-2 text-sm text-white"
+                    className="absolute top-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-ink/80 text-white"
                     aria-label="Remove photo"
                   >
-                    ✕
+                    <Close className="h-3.5 w-3.5" />
                   </button>
                 </div>
                 <input
@@ -302,25 +303,25 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
         )}
         {photos.length < MAX_PHOTOS && (
           <label className="btn-outline cursor-pointer">
-            📷 Add photos
+            <Camera /> Add photos
             <input type="file" accept="image/*" multiple className="sr-only" onChange={(e) => (addPhotos(e.target.files), (e.target.value = ""))} />
           </label>
         )}
       </fieldset>
 
       {/* ---------- Certifications (optional) ---------- */}
-      <fieldset className="card p-5">
-        <legend className="px-1 text-lg font-bold">
-          Certificates <span className="text-sm font-normal text-stone-500">(optional)</span>
+      <fieldset className="card p-6">
+        <legend className="float-left mb-3 w-full text-[19px] font-medium tracking-[-0.02em]">
+          Certificates <span className="text-sm font-normal text-muted">(optional)</span>
         </legend>
-        <p className="mb-3 text-sm text-stone-600">
+        <p className="mb-3 text-sm text-muted">
           NITA, TVET, polytechnic or any other training. Add a photo of the certificate if you can — an admin can then mark it as checked.
         </p>
         <div className="space-y-3">
           {certs.map((c, i) => {
             const set = (patch: Partial<Cert>) => setCerts((all) => all.map((x) => (x.key === c.key ? { ...x, ...patch } : x)));
             return (
-              <div key={c.key} className="rounded-lg border border-stone-200 p-3">
+              <div key={c.key} className="rounded-lg border border-ink/10 p-3">
                 <div className="mb-2 flex items-center justify-between">
                   <p className="text-sm font-semibold">Certificate {i + 1}</p>
                   <button type="button" onClick={() => setCerts((all) => all.filter((x) => x.key !== c.key))} className="text-sm text-red-700 underline">
@@ -334,10 +335,10 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
                 </div>
                 <label className="mt-2 flex items-center gap-2 text-sm">
                   <span className="btn-outline cursor-pointer py-1.5 text-sm">
-                    {c.file ? "Change photo" : "📄 Add photo of certificate"}
+                    <FileIcon /> {c.file ? "Change photo" : "Add photo of certificate"}
                     <input type="file" accept="image/*" className="sr-only" onChange={(e) => set({ file: e.target.files?.[0] ?? null })} />
                   </span>
-                  {c.file && <span className="truncate text-stone-600">{c.file.name}</span>}
+                  {c.file && <span className="truncate text-muted">{c.file.name}</span>}
                 </label>
               </div>
             );
@@ -355,7 +356,7 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
       </fieldset>
 
       {/* ---------- Consent ---------- */}
-      <div className="card p-5">
+      <div className="card p-6">
         <label className="flex items-start gap-3">
           <input type="checkbox" name="consent" required className="mt-1 h-5 w-5 shrink-0" />
           <span className="text-sm">

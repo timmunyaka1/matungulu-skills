@@ -26,14 +26,14 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   };
 
   return (
-    <div className="space-y-5">
+    <div className="mx-auto max-w-6xl space-y-6 px-5 pt-6 sm:px-8">
       <SearchBar wards={lk.wards} q={f.q} ward={f.ward} hidden={{ domain: f.domain, category: f.category }} />
 
       {domain && (
         <div className="flex flex-wrap gap-1.5">
           <Link
             href={link({ category: undefined, domain: domain.slug })}
-            className={`rounded-full px-2.5 py-1 text-sm ${!category ? "bg-brand-700 text-white" : "bg-stone-100 hover:bg-brand-100"}`}
+            className={`inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors ${!category ? "border-ink bg-ink text-paper" : "border-ink/12 bg-white hover:border-ink/45"}`}
           >
             All {domain.name}
           </Link>
@@ -43,7 +43,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               <Link
                 key={c.id}
                 href={link({ category: c.slug, domain: undefined })}
-                className={`rounded-full px-2.5 py-1 text-sm ${c.id === category?.id ? "bg-brand-700 text-white" : "bg-stone-100 hover:bg-brand-100"}`}
+                className={`inline-flex min-h-9 items-center rounded-full border px-3.5 text-sm transition-colors ${c.id === category?.id ? "border-ink bg-ink text-paper" : "border-ink/12 bg-white hover:border-ink/45"}`}
               >
                 {c.name}
               </Link>
@@ -52,11 +52,11 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       )}
 
       <div>
-        <h1 className="text-xl font-bold">
+        <h1 className="text-[clamp(28px,4vw,44px)] leading-[1.05] font-medium tracking-[-0.035em]">
           {title}
-          {ward && <span className="font-normal text-stone-600"> in {ward.name}</span>}
+          {ward && <span className="serif text-muted"> in {ward.name}</span>}
         </h1>
-        <p className="text-sm text-stone-600">
+        <p className="mt-2 text-sm text-muted">
           {results.length} {results.length === 1 ? "result" : "results"}
           {(f.q || f.domain || f.category || f.ward) && (
             <>
@@ -76,9 +76,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           ))}
         </div>
       ) : (
-        <div className="card p-6 text-center">
+        <div className="card p-8 text-center">
           <p className="font-semibold">No one listed here yet.</p>
-          <p className="mt-1 text-stone-600">
+          <p className="mt-1 text-muted">
             {ward ? (
               <>
                 Try <Link href={link({ ward: undefined })} className="text-brand-700 underline">all of Matungulu</Link>, or

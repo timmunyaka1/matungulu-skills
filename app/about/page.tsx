@@ -6,9 +6,11 @@ export const metadata: Metadata = { title: "About & privacy" };
 
 export default function About() {
   return (
-    <div className="mx-auto max-w-2xl space-y-5">
-      <h1 className="text-2xl font-bold">About {site.name}</h1>
-      <section className="card space-y-2 p-5 text-stone-700">
+    <div className="mx-auto max-w-2xl space-y-4 px-5 pt-6 sm:px-8">
+      <h1 className="mb-6 text-[clamp(34px,5.6vw,60px)] leading-[1] font-medium tracking-[-0.04em]">
+        About <span className="serif text-accent">{site.name}</span>
+      </h1>
+      <section className="card space-y-2 p-6 leading-[1.6] text-ink/80 sm:p-8">
         <p>
           {site.name} is a free community directory of skilled people in Matungulu Sub-County: Tala, Matungulu North, Matungulu East, Matungulu West and
           Kyeleni wards.
@@ -17,19 +19,19 @@ export default function About() {
         <p>The project is open source, so anyone can help improve it.</p>
       </section>
 
-      <section className="card space-y-2 p-5 text-stone-700">
-        <h2 className="font-bold text-stone-900">What the badges mean</h2>
+      <section className="card space-y-2 p-6 leading-[1.6] text-ink/80 sm:p-8">
+        <h2 className="eyebrow mb-3 text-muted">What the badges mean</h2>
         <p>
-          <strong>✓ Verified</strong>: a ward champion has met this person in person.
+          <strong>Verified</strong>: a ward champion has met this person in person.
         </p>
         <p>
-          <strong>🎓 Certified</strong>: an admin has seen a photo of their certificate.
+          <strong>Certified</strong>: an admin has seen a photo of their certificate.
         </p>
         <p>Listings without badges are still checked by an admin before they appear, but always agree on the price and check the work before you pay.</p>
       </section>
 
-      <section className="card space-y-2 p-5 text-stone-700">
-        <h2 className="font-bold text-stone-900">Your privacy</h2>
+      <section className="card space-y-2 p-6 leading-[1.6] text-ink/80 sm:p-8">
+        <h2 className="eyebrow mb-3 text-muted">Your privacy</h2>
         <p>
           We only publish what a fundi chooses to share and agrees to show, in line with Kenya&apos;s Data Protection Act, 2019. We never ask for ID numbers and we
           never sell or share data.
@@ -40,7 +42,7 @@ export default function About() {
             <>
               {" "}
               on{" "}
-              <a className="text-brand-700 underline" href={`https://wa.me/${site.adminWhatsapp}?text=${encodeURIComponent("Hello, please remove/update my listing:")}`}>
+              <a className="text-accent underline" href={`https://wa.me/${site.adminWhatsapp}?text=${encodeURIComponent("Hello, please remove/update my listing:")}`}>
                 WhatsApp
               </a>
             </>

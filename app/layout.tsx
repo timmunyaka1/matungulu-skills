@@ -1,53 +1,60 @@
 import type { Metadata, Viewport } from "next";
+import { Instrument_Serif, Inter } from "next/font/google";
 import Link from "next/link";
 import { site } from "@/lib/site";
 import { isDemo } from "@/lib/supabase";
 import "./globals.css";
+
+// Self-hosted by Next.js: no requests to Google from the visitor's phone.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
   title: { default: `${site.name} — fundis and services in Matungulu`, template: `%s · ${site.name}` },
   description: site.tagline,
 };
 
-export const viewport: Viewport = { themeColor: "#19642f", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#f6f3ec", width: "device-width", initialScale: 1 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
       <body className="flex min-h-screen flex-col">
         {isDemo && (
-          <div className="bg-amber-100 px-4 py-1.5 text-center text-sm text-amber-900">
-            Demo mode: these listings are samples. Connect Supabase to go live (see README).
+          <div className="bg-ink px-4 py-1.5 text-center text-[13px] text-paper/80">
+            Demo mode: these listings are samples. Connect Supabase to go live.
           </div>
         )}
-        <header className="bg-brand-800 text-white">
-          <nav className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
-            <Link href="/" className="text-lg font-bold tracking-tight">
-              {site.name}
+        <header>
+          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
+            <Link href="/" className="text-[19px] font-semibold tracking-[-0.02em] text-ink" aria-label={`${site.name} home`}>
+              Matungulu<span className="serif ml-1 text-[22px] font-normal text-accent">skills</span>
             </Link>
-            <div className="flex items-center gap-4 text-sm">
-              <Link href="/search" className="hover:underline">
+            <div className="flex items-center gap-5 text-sm">
+              <Link href="/search" className="link-grow text-muted hover:text-ink">
                 Browse
               </Link>
-              <Link href="/about" className="hidden hover:underline sm:inline">
+              <Link href="/about" className="link-grow hidden text-muted hover:text-ink sm:inline">
                 About
               </Link>
-              <Link href="/list" className="rounded-lg bg-white px-3 py-1.5 font-semibold text-brand-800 hover:bg-brand-50">
+              <Link href="/list" className="btn-ink min-h-10 px-4 py-2 text-sm">
                 List my skill
               </Link>
             </div>
           </nav>
         </header>
-        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">{children}</main>
-        <footer className="border-t border-stone-200 bg-white">
-          <div className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 px-4 py-5 text-sm text-stone-600">
-            <p>Free for everyone in Matungulu Sub-County. No fees, no commissions.</p>
-            <p className="flex gap-4">
-              <Link href="/about" className="hover:underline">
+        <main className="w-full flex-1">{children}</main>
+        <footer className="mt-16 border-t border-ink/10">
+          <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-8 text-sm text-muted sm:px-8">
+            <p>
+              Free for everyone in Matungulu Sub-County. <span className="serif text-[17px] text-ink">No fees, no commissions.</span>
+            </p>
+            <p className="flex gap-5">
+              <Link href="/about" className="link-grow hover:text-ink">
                 About &amp; privacy
               </Link>
               {site.repoUrl && (
-                <a href={site.repoUrl} className="hover:underline">
+                <a href={site.repoUrl} className="link-grow hover:text-ink">
                   Open source
                 </a>
               )}
