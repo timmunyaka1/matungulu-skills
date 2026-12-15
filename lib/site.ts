@@ -6,5 +6,5 @@ export const site = {
   // Format: 2547XXXXXXXX (no +). Leave empty to hide.
   adminWhatsapp: "",
   // Link to the source code once it is on GitHub.
-  repoUrl: "",
+  repoUrl: "https://github.com/timmunyaka1/matungulu-skills",
 };
