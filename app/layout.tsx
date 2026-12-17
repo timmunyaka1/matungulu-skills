@@ -16,6 +16,12 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#f6f3ec", width: "device-width", initialScale: 1 };
 
+const sections = [
+  { href: "/search", label: "Fundis" },
+  { href: "/boda", label: "Boda" },
+  { href: "/shop", label: "Soko" },
+];
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${instrument.variable}`}>
@@ -30,14 +36,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/" className="shrink-0 text-[17px] font-semibold tracking-[-0.02em] text-ink sm:text-[19px]" aria-label={`${site.name} home`}>
               Matungulu<span className="serif ml-1 text-[20px] font-normal text-accent sm:text-[22px]">skills</span>
             </Link>
-            <div className="flex items-center gap-3.5 text-sm sm:gap-5">
-              <Link href="/search" className="link-grow text-muted hover:text-ink">
-                Browse
-              </Link>
-              <Link href="/boda" className="link-grow text-muted hover:text-ink">
-                Boda
-              </Link>
-              <Link href="/about" className="link-grow hidden text-muted hover:text-ink sm:inline">
+            <div className="flex items-center gap-5 text-sm">
+              {sections.map((x) => (
+                <Link key={x.href} href={x.href} className="link-grow hidden text-muted hover:text-ink sm:inline">
+                  {x.label}
+                </Link>
+              ))}
+              <Link href="/about" className="link-grow hidden text-muted hover:text-ink md:inline">
                 About
               </Link>
               <Link href="/list" aria-label="List my skill" className="btn-ink min-h-10 px-3.5 py-2 text-sm whitespace-nowrap sm:px-4">
@@ -46,6 +51,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               </Link>
             </div>
           </nav>
+          <div className="flex gap-6 border-b border-ink/10 px-4 pb-2.5 text-[15px] sm:hidden">
+            {sections.map((x) => (
+              <Link key={x.href} href={x.href} className="text-ink/70 hover:text-ink">
+                {x.label}
+              </Link>
+            ))}
+            <Link href="/about" className="text-ink/70 hover:text-ink">
+              About
+            </Link>
+          </div>
         </header>
         <main className="w-full flex-1">{children}</main>
         <footer className="mt-16 border-t border-ink/10">

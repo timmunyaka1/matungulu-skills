@@ -78,3 +78,30 @@ export type BodaRider = {
   passenger_helmet: boolean;
   routes: BodaRoute[];
 };
+
+/* ---------- Phase 3: marketplace ---------- */
+export type ProductCategory = { id: number; slug: string; name: string; name_sw: string | null };
+
+/** A live (active or sold, not expired) item as buyers see it. */
+export type Product = {
+  id: string;
+  seller_id: string;
+  title: string;
+  description: string | null;
+  price_kes: number;
+  negotiable: boolean;
+  condition: "new" | "used" | null;
+  status: "active" | "sold";
+  area: string | null;
+  category_slug: string;
+  category_name: string;
+  ward_slug: string;
+  ward_name: string;
+  seller_name: string;
+  seller_phone: string;
+  seller_whatsapp: string | null;
+  photos: string[];
+  created_at: string;
+};
+
+export type ShopFilters = { q?: string; category?: string; ward?: string };

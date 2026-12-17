@@ -55,3 +55,34 @@ order by p.created_at desc;
 
 -- 10. Rider is off duty for a while / back on duty
 -- update providers set available = false where id = 'PASTE-ID-HERE';
+
+-- ===================== Soko / marketplace (Phase 3) =====================
+-- An item is shown when status = 'active' (or the seller marked it 'sold')
+-- and it has not expired (60 days, sellers can renew with their private link).
+
+-- 11. Items waiting for approval, with seller contacts and photo paths
+select x.id, x.created_at, x.title, x.price_kes, c.name as category, w.name as ward,
+       s.name as seller, s.phone, x.description,
+       (select string_agg(path, ', ' order by sort) from product_photos where product_id = x.id) as photos
+from products x
+join product_categories c on c.id = x.category_id
+join wards w on w.id = x.ward_id
+join providers s on s.id = x.seller_id
+where x.status = 'pending'
+order by x.created_at desc;
+-- Photos: open Storage -> photos -> products/<id> to look at them.
+
+-- 12. Approve an item (paste its id)
+-- update products set status = 'active' where id = 'PASTE-ID-HERE';
+
+-- 13. Hide an item (fake, illegal, reported)
+-- update products set status = 'hidden' where id = 'PASTE-ID-HERE';
+
+-- 14. Open reports about items
+select r.created_at, r.reason, r.details, x.title, x.id as product_id, s.name, s.phone
+from reports r join products x on x.id = r.product_id join providers s on s.id = x.seller_id
+where not r.resolved order by r.created_at desc;
+
+-- 15. Block a seller's number from posting (and hide their items)
+-- update providers set status = 'hidden' where type = 'seller' and phone = '+2547XXXXXXXX';
+-- update products set status = 'hidden' where seller_id = (select id from providers where type = 'seller' and phone = '+2547XXXXXXXX');

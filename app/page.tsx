@@ -2,9 +2,10 @@ import Link from "next/link";
 import { HeroQuestion } from "@/components/HeroQuestion";
 import { HeroWards } from "@/components/HeroWards";
 import { ArrowRight } from "@/components/Icons";
+import { ProductCard } from "@/components/ProductCard";
 import { ProviderCard } from "@/components/ProviderCard";
 import { SearchBar } from "@/components/SearchBar";
-import { getLookups, searchProviders } from "@/lib/data";
+import { getLookups, searchProducts, searchProviders } from "@/lib/data";
 
 export const revalidate = 60;
 
@@ -22,7 +23,8 @@ function SectionLabel({ n, children }: { n: string; children: React.ReactNode })
 }
 
 export default async function Home() {
-  const [lk, recent] = await Promise.all([getLookups(), searchProviders({}, 6)]);
+  const [lk, recent, forSale] = await Promise.all([getLookups(), searchProviders({}, 6), searchProducts({}, 8).catch(() => [])]);
+  const items = forSale.filter((x) => x.status === "active").slice(0, 4);
 
   return (
     <>
@@ -167,6 +169,26 @@ export default async function Home() {
             </div>
           </div>
         </section>
+
+        {/* ---------- Soko ---------- */}
+        {items.length > 0 && (
+          <section className="pt-24 sm:pt-32">
+            <SectionLabel n={recent.length > 0 ? "04" : "03"}>Soko</SectionLabel>
+            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+              <h2 className="text-[clamp(30px,4.4vw,52px)] leading-[1.05] font-medium tracking-[-0.035em]">
+                Buy local. <span className="serif text-muted">Sell free.</span>
+              </h2>
+              <Link href="/shop" className="link-grow inline-flex items-center gap-1.5 text-[15px] font-medium">
+                See the soko <ArrowRight />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+              {items.map((x) => (
+                <ProductCard key={x.id} x={x} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* ---------- CTA band ---------- */}
         <section className="relative mt-24 overflow-hidden rounded-[20px] bg-accent px-6 py-14 sm:mt-32 sm:rounded-[32px] sm:px-14 sm:py-20">

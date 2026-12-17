@@ -1,7 +1,7 @@
 -- =====================================================================
 -- Matungulu Skills — database schema (Supabase / Postgres)
 -- Run this whole file once in Supabase: SQL Editor -> New query -> Run.
--- Then run seed.sql, then phase2-boda.sql.
+-- Then run seed.sql, then phase2-boda.sql, then phase3-shop.sql.
 --
 -- Phase 1 uses: wards, domains, categories, providers (type 'fundi'),
 --   provider_categories, portfolio_photos, certifications, reports.

@@ -4,8 +4,9 @@ import "server-only";
 import seed from "./seed-data.json";
 import { demoProviders } from "./demo";
 import { demoRiders } from "./demo-boda";
+import { demoProductCategories, demoProducts } from "./demo-shop";
 import { isDemo, photoUrl, supabase } from "./supabase";
-import type { BodaRider, Category, Lookups, ProviderCard, ProviderDetail, SearchFilters } from "./types";
+import type { BodaRider, Category, Lookups, Product, ProductCategory, ProviderCard, ProviderDetail, SearchFilters, ShopFilters } from "./types";
 
 const demoLookups: Lookups = {
   wards: seed.wards,
@@ -195,4 +196,52 @@ export async function getBoda(id: string): Promise<BodaRider | null> {
   const { data, error } = await supabase().from("boda_cards").select(BODA_COLUMNS).eq("id", id).maybeSingle();
   if (error) throw new Error(error.message);
   return (data as BodaRider | null) ?? null;
+}
+
+/* ---------- Phase 3: marketplace ---------- */
+
+export async function getProductCategories(): Promise<ProductCategory[]> {
+  if (isDemo) return demoProductCategories;
+  const { data, error } = await supabase().from("product_categories").select("id, slug, name, name_sw").order("sort");
+  if (error) throw new Error(error.message);
+  return data;
+}
+
+const PRODUCT_COLUMNS =
+  "id, seller_id, title, description, price_kes, negotiable, condition, status, area, category_slug, category_name, ward_slug, ward_name, seller_name, seller_phone, seller_whatsapp, photo_paths, created_at";
+
+type ProductRow = Omit<Product, "photos"> & { photo_paths: string[] };
+const toProduct = ({ photo_paths, ...r }: ProductRow): Product => ({ ...r, photos: photo_paths.map((p) => photoUrl(p)!) });
+
+/** Items for sale first, sold ones after; newest first within each. */
+const bySoldLast = (a: Product, b: Product) => Number(a.status === "sold") - Number(b.status === "sold");
+
+export async function searchProducts(f: ShopFilters, limit = 60): Promise<Product[]> {
+  const words = (f.q ?? "").toLowerCase().split(/\s+/).map(likeSafe).filter(Boolean).slice(0, 5);
+
+  if (isDemo) {
+    return demoProducts
+      .filter((x) => {
+        const text = [x.title, x.description, x.area, x.category_name, x.ward_name].join(" ").toLowerCase();
+        return (!f.category || x.category_slug === f.category) && (!f.ward || x.ward_slug === f.ward) && words.every((w) => text.includes(w));
+      })
+      .sort(bySoldLast)
+      .slice(0, limit);
+  }
+
+  let query = supabase().from("product_cards").select(PRODUCT_COLUMNS).limit(limit);
+  if (f.category) query = query.eq("category_slug", f.category);
+  if (f.ward) query = query.eq("ward_slug", f.ward);
+  for (const w of words) query = query.ilike("search_text", `%${w}%`);
+  const { data, error } = await query.order("created_at", { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data as ProductRow[]).map(toProduct).sort(bySoldLast);
+}
+
+export async function getProduct(id: string): Promise<Product | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (isDemo) return demoProducts.find((x) => x.id === id) ?? null;
+  const { data, error } = await supabase().from("product_cards").select(PRODUCT_COLUMNS).eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return data ? toProduct(data as ProductRow) : null;
 }

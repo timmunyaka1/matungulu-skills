@@ -11,7 +11,7 @@ const reasons = [
   ["other", "Something else"],
 ] as const;
 
-export function ReportButton({ providerId }: { providerId: string }) {
+export function ReportButton({ providerId, productId }: { providerId: string; productId?: string }) {
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -22,7 +22,7 @@ export function ReportButton({ providerId }: { providerId: string }) {
     if (isDemo) return setState("done");
     const { error } = await supabase()
       .from("reports")
-      .insert({ provider_id: providerId, reason: fd.get("reason"), details: String(fd.get("details") || "").slice(0, 500) || null });
+      .insert({ provider_id: providerId, ...(productId ? { product_id: productId } : {}), reason: fd.get("reason"), details: String(fd.get("details") || "").slice(0, 500) || null });
     setState(error ? "error" : "done");
   }
 

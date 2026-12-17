@@ -39,7 +39,7 @@ Open http://localhost:3000. With no Supabase keys the site runs in **demo mode**
 1. Sign up at [supabase.com](https://supabase.com) and create a new project (region: the closest to Kenya, e.g. Frankfurt or Cape Town if offered).
 2. Open **SQL Editor → New query**, paste all of [`supabase/schema.sql`](supabase/schema.sql), and press **Run**.
 3. New query again, paste [`supabase/seed.sql`](supabase/seed.sql), **Run**. This adds the wards, domains and categories.
-   Then do the same with [`supabase/phase2-boda.sql`](supabase/phase2-boda.sql) to turn on boda boda riders.
+   Then do the same with [`supabase/phase2-boda.sql`](supabase/phase2-boda.sql) (boda boda riders) and [`supabase/phase3-shop.sql`](supabase/phase3-shop.sql) (the soko / marketplace).
 4. Go to **Project Settings → API** and copy the **Project URL** and the **anon / publishable key**.
 
 ### 2. Connect the site
@@ -101,7 +101,7 @@ Site name, admin WhatsApp number and GitHub link: [`lib/site.ts`](lib/site.ts).
 
 1. **Phase 1:** skills directory ✅
 2. **Phase 2 (done):** boda boda riders with routes, stage, plate and in-person verification. Riders appear only after an admin has met them and set `verified = true`
-3. **Phase 3:** marketplace (clothes, shoes, produce…), seller shops, 60-day expiry, mark as sold
+3. **Phase 3 (done):** the soko, a free marketplace. Sellers post items with 1–4 photos and a price; buyers call or WhatsApp them, with no payments on the site. Items wait for admin approval, last 60 days, and sellers manage them (sold, renew, remove) with a private link instead of a login
 4. **Phase 4:** Kiswahili interface, install as app (PWA), reviews, "I need a…" requests, logins so people edit their own listings
 
 ## Licence
