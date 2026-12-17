@@ -137,6 +137,37 @@ export default async function Home() {
           </section>
         )}
 
+        {/* ---------- Boda boda ---------- */}
+        <section className="pt-24 sm:pt-32">
+          <SectionLabel n={recent.length > 0 ? "03" : "02"}>Boda boda</SectionLabel>
+          <div className="grid gap-8 rounded-[20px] bg-ink p-6 text-paper sm:rounded-[32px] sm:p-12 md:grid-cols-[1.2fr_1fr] md:items-end">
+            <div>
+              <h2 className="text-[clamp(30px,4.4vw,52px)] leading-[1.05] font-medium tracking-[-0.035em]">
+                Need a ride? <span className="serif text-sun">Find a boda on your route.</span>
+              </h2>
+              <p className="mt-4 max-w-md text-[17px] leading-[1.55] text-paper/75">
+                Riders list their stage and the routes they ride. Every one is met in person: ID, bike and plate checked.
+              </p>
+            </div>
+            <div>
+              <form action="/boda" className="flex items-center rounded-full bg-white p-1.5 pl-5">
+                <input
+                  name="q"
+                  className="min-w-0 flex-1 bg-transparent py-2 text-[16px] text-ink outline-none placeholder:text-muted"
+                  placeholder="Where to? e.g. Kangundo"
+                  aria-label="Where are you going?"
+                />
+                <button className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent text-white transition-colors hover:bg-ink" aria-label="Find riders">
+                  <ArrowRight />
+                </button>
+              </form>
+              <Link href="/boda/join" className="link-grow mt-4 inline-block text-[15px] text-paper/80 hover:text-paper">
+                Are you a rider? Join free →
+              </Link>
+            </div>
+          </div>
+        </section>
+
         {/* ---------- CTA band ---------- */}
         <section className="relative mt-24 overflow-hidden rounded-[20px] bg-accent px-6 py-14 sm:mt-32 sm:rounded-[32px] sm:px-14 sm:py-20">
           <h2 className="text-[clamp(34px,5.6vw,72px)] leading-[1] font-medium tracking-[-0.04em] text-paper">

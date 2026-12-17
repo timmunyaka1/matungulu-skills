@@ -26,19 +26,23 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         )}
         <header>
-          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-5 py-4 sm:px-8">
-            <Link href="/" className="text-[19px] font-semibold tracking-[-0.02em] text-ink" aria-label={`${site.name} home`}>
-              Matungulu<span className="serif ml-1 text-[22px] font-normal text-accent">skills</span>
+          <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-4 sm:px-8">
+            <Link href="/" className="shrink-0 text-[17px] font-semibold tracking-[-0.02em] text-ink sm:text-[19px]" aria-label={`${site.name} home`}>
+              Matungulu<span className="serif ml-1 text-[20px] font-normal text-accent sm:text-[22px]">skills</span>
             </Link>
-            <div className="flex items-center gap-5 text-sm">
+            <div className="flex items-center gap-3.5 text-sm sm:gap-5">
               <Link href="/search" className="link-grow text-muted hover:text-ink">
                 Browse
+              </Link>
+              <Link href="/boda" className="link-grow text-muted hover:text-ink">
+                Boda
               </Link>
               <Link href="/about" className="link-grow hidden text-muted hover:text-ink sm:inline">
                 About
               </Link>
-              <Link href="/list" className="btn-ink min-h-10 px-4 py-2 text-sm">
-                List my skill
+              <Link href="/list" aria-label="List my skill" className="btn-ink min-h-10 px-3.5 py-2 text-sm whitespace-nowrap sm:px-4">
+                <span className="sm:hidden">List free</span>
+                <span className="hidden sm:inline">List my skill</span>
               </Link>
             </div>
           </nav>

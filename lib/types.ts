@@ -53,3 +53,28 @@ export type SearchFilters = {
   category?: string; // slug
   ward?: string; // slug
 };
+
+/* ---------- Phase 2: boda boda ---------- */
+export type BodaService = "passengers" | "parcels" | "errands";
+export type BodaHours = "day" | "night" | "both";
+export type BodaRoute = { from: string; to: string; fare: number | null };
+
+/** A rider as shown publicly. Only approved AND verified-in-person riders exist here. */
+export type BodaRider = {
+  id: string;
+  name: string;
+  phone: string;
+  whatsapp: string | null;
+  ward_id: number;
+  ward_name: string;
+  area: string | null;
+  bio: string | null;
+  available: boolean;
+  verified: boolean;
+  base_stage: string;
+  hours: BodaHours | null;
+  services: BodaService[];
+  plate: string;
+  passenger_helmet: boolean;
+  routes: BodaRoute[];
+};

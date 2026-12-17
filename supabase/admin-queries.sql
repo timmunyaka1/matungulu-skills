@@ -32,3 +32,26 @@ order by r.created_at desc;
 -- 7. Permanently delete a listing (when the person asks for their data to be erased).
 -- Also delete their photos in Storage -> photos -> listings/<id>.
 -- delete from providers where id = 'PASTE-ID-HERE';
+
+-- ===================== Boda boda riders (Phase 2) =====================
+-- A rider is shown on the site ONLY when status = 'approved' AND verified = true.
+
+-- 8. Riders waiting (newest first), with their stage, plate and routes
+select p.id, p.created_at, p.name, p.phone, w.name as ward, b.base_stage, b.plate,
+       string_agg(r.from_place || ' -> ' || r.to_place || coalesce(' (KSh ' || r.fare_ksh || ')', ''), ', ' order by r.sort) as routes,
+       p.status, p.verified
+from providers p
+join wards w on w.id = p.ward_id
+join boda_info b on b.provider_id = p.id
+left join boda_routes r on r.provider_id = p.id
+where p.type = 'boda' and (p.status = 'pending' or not p.verified)
+group by p.id, w.name, b.base_stage, b.plate
+order by p.created_at desc;
+
+-- 9. After meeting the rider at their stage (check national ID, bike, and that
+--    the plate matches), approve AND verify in one go:
+-- update providers set status = 'approved', verified = true, verified_by = 'Champion name', verified_at = now()
+-- where id = 'PASTE-ID-HERE' and type = 'boda';
+
+-- 10. Rider is off duty for a while / back on duty
+-- update providers set available = false where id = 'PASTE-ID-HERE';

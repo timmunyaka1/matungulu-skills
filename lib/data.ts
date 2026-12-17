@@ -3,8 +3,9 @@
 import "server-only";
 import seed from "./seed-data.json";
 import { demoProviders } from "./demo";
+import { demoRiders } from "./demo-boda";
 import { isDemo, photoUrl, supabase } from "./supabase";
-import type { Category, Lookups, ProviderCard, ProviderDetail, SearchFilters } from "./types";
+import type { BodaRider, Category, Lookups, ProviderCard, ProviderDetail, SearchFilters } from "./types";
 
 const demoLookups: Lookups = {
   wards: seed.wards,
@@ -151,4 +152,47 @@ export async function getProvider(id: string): Promise<ProviderDetail | null> {
       admin_checked: x.admin_checked,
     })),
   };
+}
+
+/* ---------- Phase 2: boda boda ---------- */
+
+const BODA_COLUMNS =
+  "id, name, phone, whatsapp, ward_id, ward_name, area, bio, available, verified, base_stage, hours, services, plate, passenger_helmet, routes";
+
+/** Riders whose stage, area or routes match every word, e.g. "tala kangundo". */
+export async function searchBoda(f: { q?: string; ward?: string }, limit = 60): Promise<BodaRider[]> {
+  const lk = await getLookups();
+  const ward = f.ward ? lk.wards.find((w) => w.slug === f.ward) : undefined;
+  const words = (f.q ?? "").toLowerCase().split(/\s+/).map(likeSafe).filter(Boolean).slice(0, 5);
+  const byAvailability = (a: BodaRider, b: BodaRider) => Number(b.available) - Number(a.available);
+
+  if (isDemo) {
+    return demoRiders
+      .map((r) => ({ ...r, ward_name: lk.wards.find((w) => w.id === r.ward_id)!.name }))
+      .filter((r) => {
+        const text = [r.name, r.area, r.ward_name, r.base_stage, ...r.routes.map((x) => `${x.from} ${x.to}`)].join(" ").toLowerCase();
+        return (!ward || r.ward_id === ward.id) && words.every((w) => text.includes(w));
+      })
+      .sort(byAvailability)
+      .slice(0, limit);
+  }
+
+  let query = supabase().from("boda_cards").select(BODA_COLUMNS).limit(limit);
+  if (ward) query = query.eq("ward_id", ward.id);
+  for (const w of words) query = query.ilike("search_text", `%${w}%`);
+  const { data, error } = await query.order("created_at", { ascending: false });
+  if (error) throw new Error(error.message);
+  return (data as BodaRider[]).sort(byAvailability);
+}
+
+export async function getBoda(id: string): Promise<BodaRider | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (isDemo) {
+    const lk = await getLookups();
+    const r = demoRiders.find((x) => x.id === id);
+    return r ? { ...r, ward_name: lk.wards.find((w) => w.id === r.ward_id)!.name } : null;
+  }
+  const { data, error } = await supabase().from("boda_cards").select(BODA_COLUMNS).eq("id", id).maybeSingle();
+  if (error) throw new Error(error.message);
+  return (data as BodaRider | null) ?? null;
 }
