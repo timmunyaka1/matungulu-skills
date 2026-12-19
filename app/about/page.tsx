@@ -37,17 +37,20 @@ export default function About() {
           never sell or share data.
         </p>
         <p>
-          To change or remove your listing, contact the admin team
           {site.adminWhatsapp ? (
             <>
-              {" "}
-              on{" "}
+              To change or remove your listing, contact the admin team on{" "}
               <a className="text-accent underline" href={`https://wa.me/${site.adminWhatsapp}?text=${encodeURIComponent("Hello, please remove/update my listing:")}`}>
                 WhatsApp
               </a>
+              . It will be taken down within 48 hours.
             </>
-          ) : null}
-          . It will be taken down within 48 hours.
+          ) : (
+            <>
+              To change or remove your listing, open it and tap <strong>Report this listing</strong>, choose &ldquo;Something else&rdquo; and say what to
+              change. The admin team reads every report and acts within 48 hours.
+            </>
+          )}
         </p>
       </section>
 

@@ -71,7 +71,7 @@ export function ManageItem() {
     return (
       <div className="card mt-6 p-6">
         <p className="font-semibold">{state.msg ?? "Something went wrong."}</p>
-        <p className="mt-1 text-sm text-muted">Check that you opened the full link. If you lost it, ask the site admin to remove the item for you.</p>
+        <p className="mt-1 text-sm text-muted">Check that you opened the full link. If you lost it, open your item in the shop and use “Report this listing” (choose “Something else”) to ask for it to be removed.</p>
       </div>
     );
 
