@@ -171,7 +171,8 @@ security definer
 set search_path = public
 as $$
 declare
-  x products%rowtype;
+  x     products%rowtype;
+  paths jsonb;
 begin
   select * into x from products
   where manage_token_hash = encode(sha256(convert_to(coalesce(token, ''), 'UTF8')), 'hex');
@@ -186,8 +187,10 @@ begin
   elsif action = 'renew' and x.status in ('active', 'sold') then
     update products set expires_at = now() + interval '60 days' where id = x.id returning * into x;
   elsif action = 'delete' then
+    -- Hand back the photo paths so the browser can delete the files too.
+    select coalesce(jsonb_agg(path), '[]'::jsonb) into paths from product_photos where product_id = x.id;
     delete from products where id = x.id;
-    return jsonb_build_object('deleted', true);
+    return jsonb_build_object('deleted', true, 'photos', paths);
   elsif action <> 'view' then
     raise exception 'That change is not possible right now';
   end if;
@@ -201,3 +204,40 @@ end $$;
 
 revoke all on function public.manage_product(text, text) from public;
 grant execute on function public.manage_product(text, text) to anon, authenticated;
+
+-- ---------- Cleaning up photos of removed items -------------------------
+-- When a seller removes an item, the browser deletes its photos too. A file
+-- under products/<id>/ may be deleted only once no item with that id exists
+-- (pending, live, sold or hidden items are all protected). This also lets
+-- the photos of a failed upload be tidied away.
+create or replace function public.product_folder_orphaned(folder text)
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select folder ~ '^[0-9a-f-]{36}$'
+     and not exists (select 1 from products where id = folder::uuid);
+$$;
+revoke all on function public.product_folder_orphaned(text) from public;
+grant execute on function public.product_folder_orphaned(text) to anon, authenticated;
+
+drop policy if exists "delete orphaned product photos" on storage.objects;
+create policy "delete orphaned product photos" on storage.objects
+  for delete to anon, authenticated
+  using (
+    bucket_id = 'photos'
+    and (storage.foldername(name))[1] = 'products'
+    and public.product_folder_orphaned((storage.foldername(name))[2])
+  );
+-- Supabase looks a file up before deleting it, so the same files must be
+-- visible to the delete request (photos are public anyway).
+drop policy if exists "see orphaned product photos" on storage.objects;
+create policy "see orphaned product photos" on storage.objects
+  for select to anon, authenticated
+  using (
+    bucket_id = 'photos'
+    and (storage.foldername(name))[1] = 'products'
+    and public.product_folder_orphaned((storage.foldername(name))[2])
+  );
