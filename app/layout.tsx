@@ -10,8 +10,11 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 const instrument = Instrument_Serif({ subsets: ["latin"], weight: "400", style: "italic", variable: "--font-instrument", display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
   title: { default: `${site.name} — fundis and services in Matungulu`, template: `%s · ${site.name}` },
   description: site.tagline,
+  // How links look when shared on WhatsApp, Facebook and so on.
+  openGraph: { type: "website", siteName: site.name, locale: "en_KE", description: site.tagline },
 };
 
 export const viewport: Viewport = { themeColor: "#f6f3ec", width: "device-width", initialScale: 1 };

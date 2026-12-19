@@ -13,7 +13,14 @@ type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const x = await getProduct((await params).id);
   if (!x) return { title: "Not found" };
-  return { title: `${x.title} – ${ksh(x.price_kes)}`, description: x.description ?? undefined };
+  const title = `${x.title} – ${ksh(x.price_kes)}`;
+  const description = x.description ?? `For sale in ${x.ward_name}. Call or WhatsApp the seller.`;
+  return {
+    title,
+    description,
+    // Shared on WhatsApp, the link shows the item's photo and price.
+    openGraph: { type: "website", siteName: site.name, title, description, images: x.photos.slice(0, 1) },
+  };
 }
 
 export default async function ProductPage({ params }: Props) {
