@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Camera, Check, Close, WhatsApp } from "./Icons";
-import { compressImage } from "@/lib/image";
+import { compressImage, makeThumbnail } from "@/lib/image";
 import { normalizeKePhone, whatsappLink } from "@/lib/phone";
-import { isDemo, PHOTO_BUCKET, supabase } from "@/lib/supabase";
+import { isDemo, PHOTO_BUCKET, supabase, thumbPath } from "@/lib/supabase";
 import type { ProductCategory, Ward } from "@/lib/types";
 
 const MAX_PHOTOS = 4;
@@ -60,6 +60,9 @@ export function SellForm({ wards, categories }: { wards: Ward[]; categories: Pro
         if (!isDemo) {
           const { error } = await supabase().storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: blob.type });
           if (error) throw new Error("Photo upload failed: " + error.message);
+          // Small copy of the cover photo for the shop grid. Optional: cards fall back to the full photo.
+          const thumb = i === 0 ? await makeThumbnail(p.file).catch(() => null) : null;
+          if (thumb && thumb.type === blob.type) await supabase().storage.from(PHOTO_BUCKET).upload(thumbPath(path), thumb, { contentType: thumb.type });
         }
         paths.push(path);
       }

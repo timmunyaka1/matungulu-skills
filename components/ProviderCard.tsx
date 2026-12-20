@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ProviderCard as Card } from "@/lib/types";
 import { Badges } from "./Badges";
+import { CardImage } from "./CardImage";
 import { ArrowRight, Pin } from "./Icons";
 
 function initials(name: string) {
@@ -16,8 +17,7 @@ export function ProviderCard({ p }: { p: Card }) {
   return (
     <Link href={`/fundi/${p.id}`} className="card group flex min-w-0 gap-4 p-4 transition-colors hover:border-ink/30">
       {p.cover_url ? (
-        // eslint-disable-next-line @next/next/no-img-element
-        <img src={p.cover_url} alt="" loading="lazy" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
+        <CardImage src={p.cover_url} alt="" className="h-20 w-20 shrink-0 rounded-2xl object-cover" />
       ) : (
         <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-sun text-2xl tracking-tight text-accent">
           <span className="serif">{initials(p.name)}</span>

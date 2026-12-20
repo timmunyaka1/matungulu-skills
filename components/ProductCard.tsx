@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Product } from "@/lib/types";
 import { ksh } from "@/lib/money";
+import { CardImage } from "./CardImage";
 import { Pin } from "./Icons";
 
 export function ProductCard({ x }: { x: Product }) {
@@ -8,8 +9,7 @@ export function ProductCard({ x }: { x: Product }) {
   return (
     <Link href={`/shop/${x.id}`} className="card group flex min-w-0 flex-col overflow-hidden transition-colors hover:border-ink/30">
       <div className="relative aspect-[4/3] bg-paper">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={x.photos[0]} alt={x.title} loading="lazy" className={`h-full w-full object-cover ${sold ? "opacity-60 grayscale" : ""}`} />
+        <CardImage src={x.photos[0]} alt={x.title} className={`h-full w-full object-cover ${sold ? "opacity-60 grayscale" : ""}`} />
         {sold && <span className="absolute top-3 left-3 rounded-full bg-ink px-3 py-1 text-xs font-semibold tracking-wide text-paper">SOLD</span>}
       </div>
       <div className="flex min-w-0 flex-1 flex-col gap-1 p-4">

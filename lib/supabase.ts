@@ -16,6 +16,16 @@ export function supabase(): SupabaseClient {
 
 export const PHOTO_BUCKET = "photos";
 
+/** products/x/photo-1.webp -> products/x/photo-1-thumb.webp (also works on full URLs). */
+export function thumbPath(path: string): string {
+  return path.replace(/\.(webp|jpg)$/, "-thumb.$1");
+}
+
+/** Thumbnail URL for a stored photo; demo images and other URLs are returned unchanged. */
+export function thumbUrl(fullUrl: string): string {
+  return fullUrl.includes("/storage/v1/object/public/") ? thumbPath(fullUrl) : fullUrl;
+}
+
 export function photoUrl(path: string | null | undefined): string | null {
   if (!path) return null;
   if (path.startsWith("http") || path.startsWith("/")) return path;

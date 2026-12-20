@@ -8,10 +8,10 @@ function toBlob(canvas: HTMLCanvasElement, type: string, quality: number): Promi
   return new Promise((resolve) => canvas.toBlob(resolve, type, quality));
 }
 
-export async function compressImage(file: File): Promise<Blob> {
+async function shrink(file: File, maxSide: number, maxBytes: number): Promise<Blob> {
   if (!file.type.startsWith("image/")) throw new Error("Please choose a photo (JPG or PNG).");
   const bitmap = await createImageBitmap(file);
-  let scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  let scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
 
   for (let attempt = 0; attempt < 6; attempt++) {
     const canvas = document.createElement("canvas");
@@ -26,8 +26,22 @@ export async function compressImage(file: File): Promise<Blob> {
     let blob = await toBlob(canvas, "image/webp", quality);
     // Some older browsers can't make WebP and silently return PNG: use JPEG then.
     if (!blob || blob.type !== "image/webp") blob = await toBlob(canvas, "image/jpeg", quality);
-    if (blob && blob.size <= MAX_BYTES) return blob;
+    if (blob && blob.size <= maxBytes) return blob;
     scale *= 0.8;
   }
   throw new Error("This photo is too large. Please try another one.");
+}
+
+/** The full photo shown on a profile or item page. */
+export function compressImage(file: File): Promise<Blob> {
+  return shrink(file, MAX_SIDE, MAX_BYTES);
+}
+
+/**
+ * A small copy (about 20–40 KB) for cards in lists, so scrolling the shop
+ * or the fundi list costs a fraction of the data. Stored next to the full
+ * photo with "-thumb" added to the name (see thumbPath).
+ */
+export function makeThumbnail(file: File): Promise<Blob> {
+  return shrink(file, 480, 45 * 1024);
 }

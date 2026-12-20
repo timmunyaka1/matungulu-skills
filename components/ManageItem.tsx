@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { ksh } from "@/lib/money";
-import { isDemo, PHOTO_BUCKET, supabase } from "@/lib/supabase";
+import { isDemo, PHOTO_BUCKET, supabase, thumbPath } from "@/lib/supabase";
 
 type Item = { id: string; title: string; price_kes: number; status: "pending" | "active" | "sold" | "expired" | "hidden"; expires_at: string };
 type Action = "view" | "sold" | "available" | "renew" | "delete";
@@ -42,7 +42,7 @@ export function ManageItem() {
     const res = data as { deleted?: boolean; photos?: string[] };
     if (res.deleted) {
       // Free the storage space too. Best effort: the item is already gone.
-      if (res.photos?.length) await supabase().storage.from(PHOTO_BUCKET).remove(res.photos);
+      if (res.photos?.length) await supabase().storage.from(PHOTO_BUCKET).remove([...res.photos, ...res.photos.map(thumbPath)]);
       return setState({ kind: "deleted" });
     }
     setItem(data as Item);

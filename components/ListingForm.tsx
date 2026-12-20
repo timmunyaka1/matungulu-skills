@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Camera, Check, Close, FileIcon } from "./Icons";
-import { compressImage } from "@/lib/image";
+import { compressImage, makeThumbnail } from "@/lib/image";
 import { normalizeKePhone } from "@/lib/phone";
-import { isDemo, PHOTO_BUCKET, supabase } from "@/lib/supabase";
+import { isDemo, PHOTO_BUCKET, supabase, thumbPath } from "@/lib/supabase";
 import type { Category, Domain, Ward } from "@/lib/types";
 
 const MAX_SKILLS = 5;
@@ -60,19 +60,24 @@ export function ListingForm({ wards, domains, categories }: { wards: Ward[]; dom
     setStatus({ kind: "busy", msg: "Saving…" });
     try {
       const id = crypto.randomUUID();
-      const upload = async (file: File, name: string) => {
+      const upload = async (file: File, name: string, withThumb = false) => {
         const blob = await compressImage(file);
         const path = `listings/${id}/${name}.${blob.type === "image/webp" ? "webp" : "jpg"}`;
         if (isDemo) return path;
         const { error } = await supabase().storage.from(PHOTO_BUCKET).upload(path, blob, { contentType: blob.type });
         if (error) throw new Error("Photo upload failed: " + error.message);
+        if (withThumb) {
+          // Small copy for the cards in search results. Optional: cards fall back to the full photo.
+          const thumb = await makeThumbnail(file).catch(() => null);
+          if (thumb && thumb.type === blob.type) await supabase().storage.from(PHOTO_BUCKET).upload(thumbPath(path), thumb, { contentType: thumb.type });
+        }
         return path;
       };
 
       const photoRows = [];
       for (const [i, p] of photos.entries()) {
         setStatus({ kind: "busy", msg: `Uploading photo ${i + 1} of ${photos.length}…` });
-        photoRows.push({ path: await upload(p.file, `work-${i + 1}`), caption: p.caption });
+        photoRows.push({ path: await upload(p.file, `work-${i + 1}`, i === 0), caption: p.caption });
       }
       const certRows = [];
       for (const [i, c] of certs.entries()) {
